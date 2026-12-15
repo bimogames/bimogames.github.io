@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Bimo Ludo server check</title></head><body><pre id="out">running…</pre>
+<script type="module">
+const V = '13.5.1', B = 'https://www.gstatic.com/firebasejs/' + V + '/';
+const out = [], log = (ok, t) => { out.push((ok ? 'PASS ' : 'FAIL ') + t); document.getElementById('out').textContent = out.join('\n'); };
+try {
+const { initializeApp } = await import(B + 'firebase-app.js');
+const { initializeAuth, inMemoryPersistence, signInAnonymously } = await import(B + 'firebase-auth.js');
+const D = await import(B + 'firebase-database.js');
+const cfg = { apiKey: 'AIzaSyCdEWMTaKorLWp1uOgdMqPrgCL4ENuWX_M', authDomain: 'bimo-ludo.firebaseapp.com', databaseURL: 'https://bimo-ludo-default-rtdb.asia-southeast1.firebasedatabase.app', projectId: 'bimo-ludo', appId: '1:1054220285887:web:63cc3d31c51eed9563130a' };
+async function user(name) { const app = initializeApp(cfg, name); const auth = initializeAuth(app, { persistence: inMemoryPersistence }); const u = (await signInAnonymously(auth)).user; return { uid: u.uid, db: D.getDatabase(app) }; }
+const expect = async (want, label, f) => { try { await f(); log(want, label + (want ? '' : ' (should have been refused)')); } catch (e) { log(!want, label + (want ? ' → ' + e.message : ' refused')); } };
+const A = await user('A'), Bp = await user('B'), C = await user('C');
+log(A.uid && Bp.uid && A.uid !== Bp.uid, 'guest sign-in gives each player their own id');
+const code = String(100000 + Math.floor(Math.random() * 900000)), r = (u, p) => D.ref(u.db, 'rooms/' + code + (p ? '/' + p : ''));
+const t0 = performance.now();
+await expect(true, 'host creates a room', () => D.set(r(A, 'meta'), { host: A.uid, n: 2, quick: false, status: 'wait', open: true, created: D.serverTimestamp() }));
+log(true, 'round trip to Singapore server ' + Math.round(performance.now() - t0) + ' ms');
+await expect(true, 'host takes a seat', () => D.set(r(A, 'seats/' + A.uid), { name: 'Asha', av: '😎', color: 3, t: D.serverTimestamp(), on: true }));
+await expect(true, 'quick-match list entry', () => D.set(D.ref(A.db, 'open/2c/' + code), D.serverTimestamp()));
+await expect(true, 'quick-match list can be searched', async () => { const s = await D.get(D.query(D.ref(Bp.db, 'open/2c'), D.orderByValue(), D.limitToLast(5))); if (!s.exists()) throw new Error('empty'); });
+await expect(true, 'friend reads the room', async () => { const s = await D.get(r(Bp, 'meta')); if (s.val().host !== A.uid) throw new Error('wrong host'); });
+await expect(true, 'friend takes a seat', () => D.set(r(Bp, 'seats/' + Bp.uid), { name: 'Ravi', av: '🦁', color: 0, t: D.serverTimestamp(), on: true }));
+await expect(false, "friend can't change the room settings", () => D.update(r(Bp, 'meta'), { status: 'play' }));
+await expect(false, "friend can't edit the host's seat", () => D.update(r(Bp, 'seats/' + A.uid), { name: 'Hacked' }));
+await expect(false, "moves can't be sent before the game starts", () => D.set(r(A, 'log/a00000'), { k: 'r', v: 3, by: A.uid }));
+await expect(true, 'host starts the game', () => D.update(r(A, 'meta'), { status: 'play', order: [{ uid: A.uid, seat: 3, name: 'Asha' }, { uid: Bp.uid, seat: 1, name: 'Ravi' }], turn0: 0, open: false }));
+await expect(true, 'host sends a dice roll', () => D.set(r(A, 'log/a00000'), { k: 'r', v: 6, by: A.uid }));
+await expect(false, "the same step can't be sent twice", () => D.set(r(Bp, 'log/a00000'), { k: 'r', v: 1, by: Bp.uid }));
+await expect(false, "a player can't send a move in someone else's name", () => D.set(r(Bp, 'log/a00001'), { k: 'm', ti: 0, by: A.uid }));
+await expect(false, 'a dice value of 9 is refused', () => D.set(r(A, 'log/a00001'), { k: 'r', v: 9, by: A.uid }));
+await expect(true, 'friend sends a move', () => D.set(r(Bp, 'log/a00001'), { k: 'm', ti: 2, by: Bp.uid }));
+await expect(false, "someone not in the room can't send moves", () => D.set(r(C, 'log/a00002'), { k: 'r', v: 4, by: C.uid }));
+await expect(false, "someone not in the room can't delete it", () => D.remove(r(C)));
+await expect(true, 'emoji from a player', () => D.set(r(Bp, 'emo'), { pi: 1, e: '😎', t: D.serverTimestamp(), by: Bp.uid }));
+await expect(false, 'long text in the emoji slot is refused', () => D.set(r(Bp, 'emo'), { pi: 1, e: 'hello there friend', t: 1, by: Bp.uid }));
+await expect(true, 'both players see the same moves in order', async () => { const s = (await D.get(r(Bp, 'log'))).val(); if (Object.keys(s).join() !== 'a00000,a00001' || s.a00000.v !== 6) throw new Error(JSON.stringify(s)); });
+await expect(true, 'host removes the finished room', async () => { await D.remove(r(A)); await D.remove(D.ref(A.db, 'open/2c/' + code)); });
+await expect(false, 'nobody can read the whole database', () => D.get(D.ref(C.db, 'rooms')));
+log(true, 'DONE');
+} catch (e) { log(false, 'setup error: ' + e.message); }
+</script></body></html>
