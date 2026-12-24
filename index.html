@@ -127,7 +127,44 @@ footer .fine{border-top:1px solid #232938;margin-top:32px;padding-top:18px;color
 
 <section id="games"><div class="wrap">
   <div class="head"><h2>Our games</h2><p>All four are being tested now and are coming to Google Play.</p></div>
-  <div class="games" id="list"></div>
+  <div class="games" id="list">
+  <article class="card">
+   <div class="art photo"><img src="assets/vault-feature.jpg" alt="Bimo Vault: a golden vault door with a red gem"></div>
+   <div class="body">
+    <div class="row"><img src="assets/vault-icon.png" alt=""><div><h3>Bimo Vault: Block Escape</h3><span class="tag soon">Coming soon to Google Play</span></div></div>
+    <p>A calm, clever sliding block puzzle. Slide the blocks out of the way and guide the gem through the vault door, in as few moves as you can.</p>
+    <ul class="facts"><li>2,500 puzzles</li><li>5 modes, Easy to Ultra Hard</li><li>Daily vault</li><li>Plays offline</li></ul>
+    <div class="links"><a href="https://bimogames.github.io/bimo-vault-privacy.html">Privacy policy</a><a href="https://bimogames.github.io/bimo-vault-terms.html">Terms</a></div>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art" style="background:#14B4E3;color:#14B4E3"><div class="ic"><svg viewBox="0 0 64 64"><path d="M14 22 22 10h20l8 12-18 32z" fill="#fff"/><path d="M14 22h36M22 10l10 12 10-12M32 22v32" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity=".35"/></svg></div></div>
+   <div class="body">
+    <div class="row"><div><h3>Gem Setter</h3><span class="tag soon">Coming soon to Google Play</span></div></div>
+    <p>A relaxing gem-sorting puzzle. Sort sparkling gems into their settings across hundreds of levels.</p>
+    <ul class="facts"><li>Hundreds of levels</li></ul>
+    <div class="links"><a href="https://bimogames.github.io/gem-setter-privacy.html">Privacy policy</a></div>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art" style="background:#FFB020;color:#FFB020"><div class="ic"><svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff"/><g fill="currentColor" opacity=".8"><circle cx="21" cy="21" r="4.5"/><circle cx="43" cy="21" r="4.5"/><circle cx="32" cy="32" r="4.5"/><circle cx="21" cy="43" r="4.5"/><circle cx="43" cy="43" r="4.5"/></g></svg></div></div>
+   <div class="body">
+    <div class="row"><div><h3>Bimo Ludo</h3><span class="tag soon">Coming soon to Google Play</span></div></div>
+    <p>Classic Ludo for 2 to 6 players. Play with friends online or against the computer, plus Snakes &amp; Ladders.</p>
+    <ul class="facts"><li>2 to 6 players</li><li>Online with friends</li><li>Snakes &amp; Ladders</li></ul>
+    <div class="links"><a href="https://bimogames.github.io/bimo-ludo-privacy.html">Privacy policy</a></div>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art" style="background:#22C55E;color:#22C55E"><div class="ic"><svg viewBox="0 0 64 64"><path d="M6 14h26v10H16v26H6zM42 6h10v34H34V30h8z" fill="#fff" opacity=".55"/><circle cx="35" cy="47" r="11" fill="#fff"/><circle cx="31" cy="43" r="3.5" fill="currentColor" opacity=".25"/></svg></div></div>
+   <div class="body">
+    <div class="row"><div><h3>Bimo Roll</h3><span class="tag dev">In development</span></div></div>
+    <p>Tilt your phone to roll a ball through 3D mazes. Beat the clock, collect coins and unlock new ball skins.</p>
+    <ul class="facts"><li>3D tilt mazes</li><li>Daily maze</li></ul>
+    <div class="links"></div>
+   </div>
+  </article>
+  </div>
 </div></section>
 
 <section class="about" id="about"><div class="wrap">
@@ -153,7 +190,7 @@ footer .fine{border-top:1px solid #232938;margin-top:32px;padding-top:18px;color
 <footer id="privacy"><div class="wrap">
   <div class="cols">
     <div><img src="assets/logo-dark.svg" alt="bimogames"><p>Small, friendly games for Android phones.</p></div>
-    <div><h4>Privacy policies</h4><ul id="priv"></ul></div>
+    <div><h4>Privacy policies</h4><ul><li><a href="https://bimogames.github.io/bimo-vault-privacy.html">Bimo Vault</a></li><li><a href="https://bimogames.github.io/gem-setter-privacy.html">Gem Setter</a></li><li><a href="https://bimogames.github.io/bimo-ludo-privacy.html">Bimo Ludo</a></li></ul></div>
     <div><h4>Terms and contact</h4><ul>
       <li><a href="https://bimogames.github.io/bimo-vault-terms.html">Bimo Vault terms of service</a></li>
       <li><a href="mailto:bimogames90@gmail.com">bimogames90@gmail.com</a></li>
@@ -164,38 +201,11 @@ footer .fine{border-top:1px solid #232938;margin-top:32px;padding-top:18px;color
 
 <script>
 {
-const S='https://bimogames.github.io/';
 const ico={
  gem:'<svg viewBox="0 0 64 64"><path d="M14 22 22 10h20l8 12-18 32z" fill="#fff"/><path d="M14 22h36M22 10l10 12 10-12M32 22v32" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity=".35"/></svg>',
  die:'<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="12" fill="#fff"/><g fill="currentColor" opacity=".8"><circle cx="21" cy="21" r="4.5"/><circle cx="43" cy="21" r="4.5"/><circle cx="32" cy="32" r="4.5"/><circle cx="21" cy="43" r="4.5"/><circle cx="43" cy="43" r="4.5"/></g></svg>',
  ball:'<svg viewBox="0 0 64 64"><path d="M6 14h26v10H16v26H6zM42 6h10v34H34V30h8z" fill="#fff" opacity=".55"/><circle cx="35" cy="47" r="11" fill="#fff"/><circle cx="31" cy="43" r="3.5" fill="currentColor" opacity=".25"/></svg>'
 };
-const games=[
- {n:'Bimo Vault: Block Escape',ic:'<img src="assets/vault-icon.png" alt="">',art:'<div class="art photo"><img src="assets/vault-feature.jpg" alt="Bimo Vault: a golden vault door with a red gem"></div>',
-  st:'Coming soon to Google Play',c:'soon',d:'A calm, clever sliding block puzzle. Slide the blocks out of the way and guide the gem through the vault door, in as few moves as you can.',
-  f:['2,500 puzzles','5 modes, Easy to Ultra Hard','Daily vault','Plays offline'],p:'bimo-vault-privacy.html'},
- {n:'Gem Setter',k:'gem',bg:'#14B4E3',
-  st:'Coming soon to Google Play',c:'soon',d:'A relaxing gem-sorting puzzle. Sort sparkling gems into their settings across hundreds of levels.',
-  f:['Hundreds of levels'],p:'gem-setter-privacy.html'},
- {n:'Bimo Ludo',k:'die',bg:'#FFB020',
-  st:'Coming soon to Google Play',c:'soon',d:'Classic Ludo for 2 to 6 players. Play with friends online or against the computer, plus Snakes & Ladders.',
-  f:['2 to 6 players','Online with friends','Snakes & Ladders'],p:'bimo-ludo-privacy.html'},
- {n:'Bimo Roll',k:'ball',bg:'#22C55E',
-  st:'In development',c:'dev',d:'Tilt your phone to roll a ball through 3D mazes. Beat the clock, collect coins and unlock new ball skins.',
-  f:['3D tilt mazes','Daily maze']}
-];
-document.getElementById('list').innerHTML=games.map(g=>`
- <article class="card">
-  ${g.art||`<div class="art" style="background:${g.bg};color:${g.bg}"><div class="ic">${ico[g.k]}</div></div>`}
-  <div class="body">
-   <div class="row">${g.art?g.ic:''}<div><h3>${g.n}</h3><span class="tag ${g.c}">${g.st}</span></div></div>
-   <p>${g.d}</p>
-   <ul class="facts">${g.f.map(x=>`<li>${x}</li>`).join('')}</ul>
-   <div class="links">${g.p?`<a href="${S+g.p}">Privacy policy</a>`:''}${g.n.startsWith('Bimo Vault')?`<a href="${S}bimo-vault-terms.html">Terms</a>`:''}</div>
-  </div>
- </article>`).join('');
-document.getElementById('priv').innerHTML=games.filter(g=>g.p).map(g=>`<li><a href="${S+g.p}">${g.n.split(':')[0]}</a></li>`).join('');
-
 // tile art: the logo's staircase grid, with each game on a tile
 const C={p:'#5B4CF5',b:'#3D7BFF',c:'#14B4E3',g:'#22C55E',a:'#FFB020'};
 const vaultTile='<img src="assets/vault-icon.png" alt="" style="width:100%;height:100%;border-radius:22%">';
